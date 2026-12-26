@@ -37,5 +37,5 @@ hf upload commusim-hf/SIRA-Bench data/SIRA-Bench . --repo-type dataset
 
 ## Results (Hugging Face)
 
-`results/SIRA-Bench-v1.0` is uploaded as a second dataset repository. Records are plain
-JSONL without machine paths or endpoints.
+`results/SIRA-Bench-v1.0` is uploaded as the dataset repository
+`commusim-hf/SIRA-Bench-Results`. Records are plain JSONL without machine paths or endpoints.

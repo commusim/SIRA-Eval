@@ -138,8 +138,14 @@ enter accuracy denominators.
 ## Released results
 
 The released answers, judge records, grades and report for ten API models plus the locally
-deployed `Qwen3.5-27B` are published as a Hugging Face dataset. After downloading them into
-`results/SIRA-Bench-v1.0`, rebuild or re-grade with:
+deployed `Qwen3.5-27B` are published as the Hugging Face dataset
+`commusim-hf/SIRA-Bench-Results`:
+
+```bash
+hf download commusim-hf/SIRA-Bench-Results --repo-type dataset --local-dir results/SIRA-Bench-v1.0
+```
+
+After downloading them, rebuild or re-grade with:
 
 ```bash
 sira report --run-dir results/SIRA-Bench-v1.0

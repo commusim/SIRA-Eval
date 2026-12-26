@@ -26,13 +26,13 @@ python -m pytest -q
 
 ## Benchmark (Hugging Face)
 
-`data/SIRA-Bench` is uploaded as the dataset repository `SIQA/SIRA-Bench`. Its `README.md`
+`data/SIRA-Bench` is uploaded as the dataset repository `commusim-hf/SIRA-Bench`. Its `README.md`
 carries the dataset card. Refresh checksums and re-check for endpoints before uploading:
 
 ```bash
 python scripts/redact_dataset_provenance.py --data data/SIRA-Bench
 sira validate --data data/SIRA-Bench
-hf upload SIQA/SIRA-Bench data/SIRA-Bench . --repo-type dataset
+hf upload commusim-hf/SIRA-Bench data/SIRA-Bench . --repo-type dataset
 ```
 
 ## Results (Hugging Face)

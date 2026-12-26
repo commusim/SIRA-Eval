@@ -60,7 +60,7 @@ The benchmark and the released results are published as Hugging Face datasets an
 stored in this repository:
 
 ```bash
-hf download SIQA/SIRA-Bench --repo-type dataset --local-dir data/SIRA-Bench
+hf download commusim-hf/SIRA-Bench --repo-type dataset --local-dir data/SIRA-Bench
 ```
 
 ## Validate the released data

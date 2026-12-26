@@ -48,5 +48,5 @@ recognition and verification can be extended to additional text conditions, but
 
 ## Reference status
 
-Every sample carries `manifest.review_status = raw_pending_expert_review`. References are
-not expert-approved, so all scores are provisional.
+Every sample carries `manifest.review_status = expert_reviewed`: questions, references and
+text conditions were reviewed by the authors before release.

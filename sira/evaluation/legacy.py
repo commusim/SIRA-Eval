@@ -65,7 +65,8 @@ def _judge_usage(usage: Any) -> dict[str, Any]:
 
 
 def import_answers(checkpoint_root: str | Path, jobs: dict[tuple[str, str, str], Job],
-                   model_names: Iterable[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, str]]:
+                   model_names: Iterable[str] | None = None,
+                   model_aliases: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, str]]:
     """Convert `checkpoints/<model>/<item>.json` into portable answer records.
 
     Returns the records and a map from `record_id` to the internal record digest, which is
@@ -73,12 +74,14 @@ def import_answers(checkpoint_root: str | Path, jobs: dict[tuple[str, str, str],
     """
     root = Path(checkpoint_root)
     selected = set(model_names) if model_names else None
+    aliases = model_aliases or {}
     records: list[dict[str, Any]] = []
     digests: dict[str, str] = {}
     for model_dir in sorted(path for path in root.iterdir() if path.is_dir()):
-        model = model_dir.name
-        if selected is not None and model not in selected:
+        source_model = model_dir.name
+        if selected is not None and source_model not in selected:
             continue
+        model = aliases.get(source_model, source_model)
         for path in sorted(model_dir.glob("*.json")):
             try:
                 raw = json.loads(path.read_text(encoding="utf-8"))
@@ -128,12 +131,14 @@ def import_answers(checkpoint_root: str | Path, jobs: dict[tuple[str, str, str],
 def import_judge(judge_checkpoint_root: str | Path, answers: list[dict[str, Any]],
                  source_digests: dict[str, str], jobs: dict[tuple[str, str, str], Job],
                  judge_api: dict[str, Any], prompt: str,
-                 model_names: Iterable[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+                 model_names: Iterable[str] | None = None,
+                 model_aliases: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Convert judge checkpoints into portable judge records plus import diagnostics."""
     from sira.evaluation import graders
 
     root = Path(judge_checkpoint_root)
     selected = set(model_names) if model_names else None
+    aliases = model_aliases or {}
     by_key = {(str(record["model"]), str(record["image_id"]), str(record["task"]),
                str(record["condition"])): record for record in answers}
     records: list[dict[str, Any]] = []
@@ -141,9 +146,10 @@ def import_judge(judge_checkpoint_root: str | Path, answers: list[dict[str, Any]
                                    "source_digest_mismatch": []}
     safe_api = {key: value for key, value in judge_api.items() if key not in ("api_key", "api_key_env")}
     for model_dir in sorted(path for path in root.iterdir() if path.is_dir()):
-        model = model_dir.name
-        if selected is not None and model not in selected:
+        source_model = model_dir.name
+        if selected is not None and source_model not in selected:
             continue
+        model = aliases.get(source_model, source_model)
         for path in sorted(model_dir.glob("*.json")):
             try:
                 raw = json.loads(path.read_text(encoding="utf-8"))

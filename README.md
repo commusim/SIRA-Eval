@@ -31,8 +31,8 @@ The repository contains:
 
 `systematic_conflict` has 53 legitimate `not_applicable` cases. Missing image variants
 (10 samples) and `not_applicable` texts are retained as missing denominators and are
-never filled with zero. References are not expert-approved
-(`manifest.review_status = raw_pending_expert_review`); scores are provisional.
+never filled with zero. References were reviewed by the authors
+(`manifest.review_status = expert_reviewed`).
 
 ## Installation
 

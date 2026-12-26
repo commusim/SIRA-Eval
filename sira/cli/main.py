@@ -71,6 +71,8 @@ def build_parser() -> argparse.ArgumentParser:
     legacy.add_argument("--model", action="append", default=[])
     legacy.add_argument("--local-model", action="append", default=[],
                         help="model name to mark as a local deployment")
+    legacy.add_argument("--model-alias", action="append", default=[],
+                        help="rename a model directory, as original=released")
     return parser
 
 
@@ -124,7 +126,8 @@ def main(argv: list[str] | None = None) -> None:
         protocol = EvaluationProtocol({})
         jobs = {(job.image_id, job.task, job.condition): job
                 for case in dataset.iter_cases() for job in protocol.expand(case)}
-        answers, source_digests = import_answers(args.checkpoints, jobs, args.model or None)
+        aliases = dict(pair.split("=", 1) for pair in args.model_alias)
+        answers, source_digests = import_answers(args.checkpoints, jobs, args.model or None, aliases)
         judge_api = load_config(args.judge_api) if args.judge_api else {}
         judge_records: list[dict[str, Any]] = []
         diagnostics: dict[str, Any] = {}
@@ -133,7 +136,7 @@ def main(argv: list[str] | None = None) -> None:
 
             judge_records, diagnostics = import_judge(
                 args.judge_checkpoints, answers, source_digests, jobs, judge_api,
-                load_judge_prompt(judge_api.get("prompt")), args.model or None)
+                load_judge_prompt(judge_api.get("prompt")), args.model or None, aliases)
         summary = write_import(args.output_dir, answers, judge_records, diagnostics)
         models = sorted({str(record["model"]) for record in answers})
         local = set(args.local_model or [])

@@ -201,11 +201,12 @@ def render_markdown(report: dict[str, Any]) -> str:
              f"- Protocol: `{meta.get('protocol', 'recognition/verification original, reasoning five conditions')}`",
              f"- Items per model: {meta.get('items_per_model', 'N/A')}",
              f"- Judge: {meta.get('judge_model', 'N/A')}", "",
-             "| Model | Deployment | API model | Endpoint | Result directory |",
-             "|---|---|---|---|---|"]
+             "| Model | Display name | Deployment | API model | Endpoint | Result directory |",
+             "|---|---|---|---|---|---|"]
     for model in models:
         row = info.get(model, {})
-        lines.append(f"| {model} | {row.get('deployment', 'api')} | {row.get('api_model', model)} | "
+        lines.append(f"| {model} | {row.get('display_name') or model} | "
+                     f"{row.get('deployment', 'api')} | {row.get('api_model', model)} | "
                      f"{row.get('base_url', 'N/A')} | {row.get('result_dir', 'N/A')} |")
 
     lines += ["", "## 2. Request status and judge completion", "",

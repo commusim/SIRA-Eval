@@ -37,7 +37,7 @@ never filled with zero. References are not expert-approved
 ## Installation
 
 ```bash
-git clone <repository-url> SIRA
+git clone https://github.com/commusim/SIRA.git SIRA
 cd SIRA
 python -m pip install -e .
 # optional local Hugging Face models

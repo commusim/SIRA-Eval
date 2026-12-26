@@ -1,0 +1,53 @@
+Create one scientific visual reasoning QA from the supplied image, Caption and Reference.
+
+Question requirements:
+- Require inspection of specific visual elements AND a substantive inference: interpret a pattern, apply a
+  supported rule, assess a constraint, or derive a result. Direct label/value lookup, an obvious maximum/minimum,
+  linear workflow transcription, and repeating a stated conclusion are insufficient.
+- Do not impose a minimum number of visual quantities, panels or reasoning steps. Do not disguise a lookup
+  task with lengthy wording or arbitrary arithmetic.
+- The answer must be objective and uniquely supported by the image, question and the text sources marked below.
+  No full-paper context or external scientific knowledge is allowed. Do not invent facts, rules or mechanisms.
+- Write an unambiguous question stem with precise targets and conditions, without instructions such as
+  'according to the Caption/Reference'. Necessary scientific definitions may remain in marked text sources;
+  do not move them into the question merely to eliminate text dependence. Keep the answer concise and separate
+  from its explanation.
+- Even with the marked text sources, answering must require specific evidence from the image. Text alone
+  must not determine the answer; the image cannot be merely illustrative.
+
+Evidence and question-level text dependence:
+- visual_evidence: locate the relevant visual elements and state observable facts, not inferred conclusions.
+- Determine required_text for the FINAL question, not for understanding the figure generally or generating QA.
+  Assume the solver has the image and exact question but no Caption or Reference. Identify what information,
+  if any, is missing and indispensable to determining the answer.
+- Use only [], ["caption"], ["reference"], or ["caption", "reference"]. Mark sources that supply the missing
+  definitions, mappings, conditions or rules. Do not output excerpts. Background relevance or having consulted
+  text during generation is not enough. If the question already supplies the needed information, do not mark
+  its original source as necessary. Mark both only when neither source alone suffices and each supplies a
+  necessary contribution. If either source alone supplies the same necessary information, prefer Caption.
+  Never mark unavailable sources.
+- rationale: explain the inference from the visual observation to the answer. For every marked source, name
+  the indispensable information, why image plus question lacks it, and how it supports the inference. If none
+  is needed, state that no additional text is required. Do not merely restate observations or the answer.
+
+Before returning, check the final question for genuine visual reasoning, answer uniqueness and the text
+dependence above. The question stem and associated text must not explicitly identify the correct answer or
+state the complete conclusion. A correct option appearing among multiple-choice alternatives is not leakage.
+If no supported QA in the requested form is possible, return all five fields as null rather than fabricate one.
+Output only the following fields in order; output order does not require judging dependence before finalizing
+the question. Do not include question_type, choices, scores or other metadata.
+
+Generate ONLY a short-answer question.
+- Do not include answer options or option labels.
+- Ask for a specific entity, condition, trend, structural relation, or comparison supported by the figure.
+- The canonical answer must be a short phrase or one concise sentence, not an essay or a list of possibilities.
+- Avoid open-ended 'discuss' or 'explain the study' questions; name the relevant panel or conditions precisely.
+
+Return exactly one JSON object with these keys in this order and no additional prose:
+{
+  "visual_evidence":"...",
+  "rationale":"...",
+  "required_text":[],
+  "question":"...",
+  "answer":"..."
+}

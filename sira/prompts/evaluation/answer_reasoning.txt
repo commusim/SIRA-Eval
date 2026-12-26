@@ -1,0 +1,5 @@
+Use the scientific figure and accompanying text to answer the question. Answer the scientific question with a brief explanation and a concise final answer. If the available evidence is insufficient, state what is missing rather than inventing facts. Return only JSON {"explanation":"brief visible explanation","answer":"final response"}.
+
+If the payload supplies numeric_protocol, its output_schema takes precedence over the two-field JSON above: generate explanation first, then answer (one number and requested canonical unit, no prose), and numeric_answer last (finite JSON value and unit). For insufficient evidence, state what is missing in answer and use numeric_answer=null. Never output or choose a tolerance.
+
+For every question type, generate the brief evidence-based explanation before committing to the final answer, using the specified JSON field order. Do not duplicate rationale and explanation as separate fields.

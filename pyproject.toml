@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sira"
+version = "0.1.0"
+description = "SIRA: Scientific Image-Text Reliability Assessment benchmark and evaluation toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "SIRA Authors"}]
+keywords = ["scientific figures", "multimodal evaluation", "reliability", "benchmark"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "omegaconf>=2.3",
+  "jsonschema>=4.22",
+  "pydantic>=2.7",
+  "json-repair>=0.48,<0.57",
+  "orjson>=3.10",
+  "openai>=1.40",
+  "httpx>=0.27",
+  "tenacity>=8.5",
+  "pillow>=10.0",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+local = [
+  "torch>=2.4",
+  "transformers>=4.45",
+  "accelerate>=1.0",
+  "qwen-vl-utils>=0.0.8",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov",
+  "ruff>=0.5",
+  "mypy>=1.10",
+]
+
+[project.scripts]
+sira = "sira.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["sira*"]
+
+[tool.setuptools.package-data]
+sira = ["prompts/**/*.txt", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true

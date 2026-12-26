@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sira-bench.org/schemas/benchmark.schema.json",
+  "title": "SIRA-Bench index",
+  "type": "object",
+  "required": ["schema_version", "name", "sample_count", "tasks", "text_conditions", "samples"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string"},
+    "sample_count": {"type": "integer", "minimum": 1},
+    "tasks": {"type": "array", "items": {"enum": ["recognition", "verification", "reasoning"]}},
+    "text_conditions": {"type": "array", "items": {"enum": ["original", "full_mismatch", "local_conflict", "systematic_conflict"]}},
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["image_id", "paper_id", "domain", "form", "image", "image_sha256", "texts", "qa"],
+        "properties": {
+          "image_id": {"type": "string"},
+          "paper_id": {"type": "string"},
+          "domain": {"type": "string"},
+          "form": {"enum": ["multiple_choice", "short_answer", "numeric"]},
+          "image": {"type": "string"},
+          "image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "texts": {
+            "type": "object",
+            "required": ["original", "full_mismatch", "local_conflict", "systematic_conflict"],
+            "additionalProperties": {"$ref": "#/$defs/reference"}
+          },
+          "qa": {
+            "type": "object",
+            "required": ["recognition", "verification", "reasoning"],
+            "additionalProperties": {"$ref": "#/$defs/reference"}
+          },
+          "image_variant": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "required": ["name", "path", "image_sha256", "review_status"],
+                "properties": {
+                  "name": {"type": "string"},
+                  "path": {"type": "string"},
+                  "image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "review_status": {"type": "string"},
+                  "scope": {"type": "string"},
+                  "qa": {"$ref": "#/$defs/reference"}
+                }
+              }
+            ]
+          },
+          "manifest": {"type": "object"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": ["path", "key"],
+      "properties": {
+        "path": {"type": "string"},
+        "key": {"type": "string"}
+      }
+    }
+  }
+}

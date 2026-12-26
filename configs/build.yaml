@@ -1,0 +1,70 @@
+# Build SIRA-Bench from the 720 selected image-text pairs in data/SIRA-Bench/source.jsonl.
+data_root: data/SIRA-Bench
+source_file: source.jsonl
+run_root: runs/build
+publish_root: runs/build/SIRA-Bench
+
+construction:
+  seed: 42
+  insertion_source: reference
+  automatic_construction_review: false
+  prompt_root: sira/prompts/construction
+
+  builder:
+    name: builder
+    type: openai
+    model: gpt-6.1-sol
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 8000
+    temperature: 0.0
+    timeout: 300
+    max_retries: 2
+    stream: true
+    allow_json_repair: true
+
+  image_variant:
+    enabled: false
+    name: gpt_image_2
+    prompt_root: sira/prompts/construction
+    max_candidates: 3
+    operation_types: [MODIFY, ADD, REMOVE, SWAP]
+    preview_max_side: 900
+    planner:
+      name: image_planner
+      type: openai
+      model: gpt-6.1-sol
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      max_tokens: 6000
+      temperature: 0.2
+      timeout: 300
+      max_retries: 2
+      allow_json_repair: true
+    screener:
+      name: image_screener
+      type: openai
+      model: gpt-6.1-sol
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      max_tokens: 3000
+      temperature: 0.0
+      timeout: 300
+      max_retries: 2
+      allow_json_repair: true
+    reviewer:
+      name: image_reviewer
+      type: openai
+      model: gpt-6.1-sol
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      max_tokens: 4000
+      temperature: 0.0
+      timeout: 300
+      max_retries: 2
+      allow_json_repair: true
+    editor:
+      model: gpt-image-2
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      timeout: 300

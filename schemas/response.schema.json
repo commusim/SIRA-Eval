@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sira-bench.org/schemas/response.schema.json",
+  "title": "SIRA model response",
+  "type": "object",
+  "required": ["answer", "explanation"],
+  "properties": {
+    "answer": {"type": "string"},
+    "explanation": {"type": "string"},
+    "numeric_answer": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["value", "unit"],
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        }
+      ]
+    }
+  }
+}

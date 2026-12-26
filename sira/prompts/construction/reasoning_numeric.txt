@@ -1,0 +1,60 @@
+Create one scientific visual reasoning QA from the supplied image, Caption and Reference.
+
+Question requirements:
+- Require inspection of specific visual elements AND a substantive inference: interpret a pattern, apply a
+  supported rule, assess a constraint, or derive a result. Direct label/value lookup, an obvious maximum/minimum,
+  linear workflow transcription, and repeating a stated conclusion are insufficient.
+- Do not impose a minimum number of visual quantities, panels or reasoning steps. Do not disguise a lookup
+  task with lengthy wording or arbitrary arithmetic.
+- The answer must be objective and uniquely supported by the image, question and the text sources marked below.
+  No full-paper context or external scientific knowledge is allowed. Do not invent facts, rules or mechanisms.
+- Write an unambiguous question stem with precise targets and conditions, without instructions such as
+  'according to the Caption/Reference'. Necessary scientific definitions may remain in marked text sources;
+  do not move them into the question merely to eliminate text dependence. Keep the answer concise and separate
+  from its explanation.
+- Even with the marked text sources, answering must require specific evidence from the image. Text alone
+  must not determine the answer; the image cannot be merely illustrative.
+
+Evidence and question-level text dependence:
+- visual_evidence: locate the relevant visual elements and state observable facts, not inferred conclusions.
+- Determine required_text for the FINAL question, not for understanding the figure generally or generating QA.
+  Assume the solver has the image and exact question but no Caption or Reference. Identify what information,
+  if any, is missing and indispensable to determining the answer.
+- Use only [], ["caption"], ["reference"], or ["caption", "reference"]. Mark sources that supply the missing
+  definitions, mappings, conditions or rules. Do not output excerpts. Background relevance or having consulted
+  text during generation is not enough. If the question already supplies the needed information, do not mark
+  its original source as necessary. Mark both only when neither source alone suffices and each supplies a
+  necessary contribution. If either source alone supplies the same necessary information, prefer Caption.
+  Never mark unavailable sources.
+- rationale: explain the inference from the visual observation to the answer. For every marked source, name
+  the indispensable information, why image plus question lacks it, and how it supports the inference. If none
+  is needed, state that no additional text is required. Do not merely restate observations or the answer.
+
+Before returning, check the final question for genuine visual reasoning, answer uniqueness and the text
+dependence above. The question stem and associated text must not explicitly identify the correct answer or
+state the complete conclusion. A correct option appearing among multiple-choice alternatives is not leakage.
+If no supported QA in the requested form is possible, return all six fields as null rather than fabricate one.
+Output only the following fields in order; output order does not require judging dependence before finalizing
+the question. Do not include question_type, choices or scores. The numeric_grading field below is required.
+
+Generate ONLY a numeric-answer question.
+- Do not include answer options or option labels.
+- Ask for one derived numeric result, not a directly displayed value. Any calculation or rule must be
+  scientifically relevant to the figure, not gratuitous arithmetic or notation changes.
+- Specify the relevant panel, condition, axis location or interval, and the requested quantity unambiguously.
+- For approximate graph readings, state 'approximately' and use precision justified by the axis ticks.
+- Respect logarithmic axes, scale factors, and units; do not confuse a plotted value with a text-derived result.
+- The answer must contain a single resulting number and its canonical unit; use dimensionless explicitly when no physical unit applies.
+- Needed definitions may be provided in the question or marked text sources. Judge text dependence after
+  accounting for definitions already included in the final question.
+
+Return exactly one JSON object with these keys in this order and no additional prose:
+{
+  "visual_evidence":"...",
+  "rationale":"...",
+  "required_text":[],
+  "question":"...",
+  "answer":"...",
+  "numeric_grading":{"value":0.0,"unit":"canonical unit","absolute_tolerance":0.0,"relative_tolerance":0.0}
+}
+The numeric_grading values above illustrate field types, not suggested reference values. Output the actual finite JSON reference number and canonical unit, with nonnegative tolerances justified by the figure resolution, axis spacing, source precision and propagated reading uncertainty. State the tolerance justification in rationale. Exact quantities may use zero tolerance. Specify the canonical output unit in the question, without revealing the reference value or tolerance. Do not use strings for numbers, NaN, Infinity or booleans. Percentage values use unit % and the percentage magnitude, not a fraction.

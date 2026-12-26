@@ -1,0 +1,65 @@
+# API model evaluation. Set the API key named by `api_key_env` before running.
+data_root: data/SIRA-Bench
+output_root: runs/eval_api
+
+protocol:
+  recognition: [original]
+  verification: [original]
+  reasoning: [original, full_mismatch, local_conflict, systematic_conflict, image_variant]
+  image_variant_name: gpt_image_2
+  allow_not_applicable: true
+  # The payload carries only the question/items and the accompanying text.
+  # Set to true only to reproduce runs recorded before output_schema was dropped.
+  include_output_schema: false
+  prompt_root: sira/prompts/evaluation
+
+models:
+  - name: your-model-name
+    type: openai
+    model: your-model-name
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 8000
+    temperature: 0.0
+    top_p: 1.0
+    timeout: 300
+    max_retries: 0
+    allow_json_repair: true
+    workers: 8
+
+judge:
+  name: your-judge-model
+  type: openai
+  model: your-judge-model
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  max_tokens: 2048
+  temperature: 0.0
+  timeout: 300
+  max_retries: 0
+  workers: 8
+  max_attempts_per_signature: 3
+  prompt: sira/prompts/evaluation/judge.txt
+
+grading:
+  verification:
+    allow_scope_prefix: true
+    unscored_reference_values: [fail]
+    aliases:
+      supported: [支持, 符合支持, 一致, supported, support, agrees, agree, consistent, agreement]
+      contradicted: [矛盾, 冲突矛盾, 冲突, contradicted, contradiction, contradicts, conflict, inconsistent]
+      insufficient: [证据不足, 无法确定, insufficient evidence, insufficient, not establishable,
+                     cannot be established, undetermined, inconclusive]
+  numeric:
+    enabled: true
+    fallback_on_incorrect: false
+    unit_aliases:
+      dimensionless: ['', '1', dimensionless]
+      '%': ['%', percent]
+
+evaluation:
+  resume: true
+  workers: 8
+  max_attempts: 3
+  retry_network_errors: true
+  allow_json_repair: true

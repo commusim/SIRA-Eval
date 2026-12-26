@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sira-bench.org/schemas/source.schema.json",
+  "title": "SIRA source image-text pair",
+  "type": "object",
+  "required": ["image_id", "paper_id", "domain", "form", "image", "image_sha256", "caption", "reference"],
+  "properties": {
+    "image_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "domain": {"type": "string"},
+    "form": {"enum": ["multiple_choice", "short_answer", "numeric"]},
+    "image": {"type": "string"},
+    "image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "caption": {"type": "string"},
+    "reference": {"type": "string"},
+    "origin": {"type": "string"},
+    "metadata": {"type": "object"}
+  }
+}

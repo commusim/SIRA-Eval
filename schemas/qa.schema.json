@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sira-bench.org/schemas/qa.schema.json",
+  "title": "SIRA QA record",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/openQA"
+    },
+    {
+      "$ref": "#/$defs/verificationQA"
+    }
+  ],
+  "$defs": {
+    "sourceList": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "caption",
+          "reference"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "openQA": {
+      "type": "object",
+      "required": [
+        "visual_evidence",
+        "rationale",
+        "required_text",
+        "question",
+        "answer"
+      ],
+      "properties": {
+        "visual_evidence": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "required_text": {
+          "$ref": "#/$defs/sourceList"
+        },
+        "question": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "string"
+        },
+        "numeric_grading": {
+          "type": "object"
+        }
+      }
+    },
+    "verificationQA": {
+      "type": "object",
+      "required": [
+        "Q",
+        "A"
+      ],
+      "properties": {
+        "Q": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "A": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              {
+                "$ref": "#/$defs/openQA"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

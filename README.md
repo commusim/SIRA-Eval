@@ -37,7 +37,7 @@ never filled with zero. References were reviewed by the authors
 ## Installation
 
 ```bash
-git clone https://github.com/commusim/SIRA.git SIRA
+git clone https://github.com/commusim/SIRA-Eval.git SIRA
 cd SIRA
 python -m pip install -e .
 # optional local Hugging Face models

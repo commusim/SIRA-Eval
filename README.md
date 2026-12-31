@@ -1,5 +1,7 @@
 # SIRA: Scientific Image-Text Reliability Assessment
 
+Paper: **SIRA: Towards Scientific Image Reliable Reasoning Assessment** — https://arxiv.org/abs/2612.42332
+
 SIRA is the code and data release for the **Scientific Image-Text Reliability Assessment**
 benchmark. It studies whether multimodal models can (1) recognize visual facts, (2) verify
 image-text evidence, and (3) reason correctly when scientific figures are paired with

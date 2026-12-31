@@ -6,6 +6,16 @@ image-text evidence, and (3) reason correctly when scientific figures are paired
 original, mismatched, locally conflicting, systematically conflicting, or visually edited
 inputs.
 
+## Links
+
+| Resource | URL |
+|---|---|
+| Paper | https://arxiv.org/abs/2612.42332 |
+| Project page | https://commusim.github.io/SIRA/ |
+| Benchmark dataset | https://huggingface.co/datasets/commusim-hf/SIRA-Bench |
+| Evaluation results | https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results |
+| Author homepage | https://commusim.github.io/ |
+
 The repository contains:
 
 - a frozen **720-sample** benchmark (`data/SIRA-Bench`);

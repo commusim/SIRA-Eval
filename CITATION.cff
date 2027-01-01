@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use SIRA, please cite the paper and this repository."
-title: "SIRA: Scientific Image-Text Reliability Assessment"
+title: "SIRA: Towards Scientific Image Reliable Reasoning Assessment"
 authors:
   - family-names: "SIRA Authors"
 year: 2026
